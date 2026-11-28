@@ -1,7 +1,11 @@
 import discord, time, random, asyncio, os, requests
 from math import *
 from discord.ext import commands
+from google import genai
+from google.genai import types
 
+client = genai.Client(api_key='SUA API AQUI')
+modelo = "gemini-3.5-flash-lite"
 
 intents = discord.Intents.all()
 
@@ -38,28 +42,26 @@ python_logo = """
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠌⡀⠂⠄⠂⠄⠡⢈⠐⡀⢂⠂⢂⠐⠠⢁⠡⠠⠁⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠈⠀⠅⠨⠀⠂⠂⠂⠨⠠⠈⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀"""
 
-fedora_logo = """
+zorin_logo = """
 ```ansi
-[96m             .',;::::;,'.                 
-         .';:cccccccccccc:;,.         
-      .;cccccccccccccccccccccc;.          
-    .:cccccccccccccccccccccccccc:.        
-  .;ccccccccccccc;[97m.:dddl:.[96m;ccccccc;.      
- .:ccccccccccccc;[97mOWMKOOXMWd[96m;ccccccc:.     
-.:ccccccccccccc;[97mKMMc;cc;xMMc[96m;ccccccc:.   
-,cccccccccccccc;[97mMMM.;cc;;WW:[96m;cccccccc,    
-:cccccccccccccc;[97mMMM.[96m;cccccccccccccccc:    
-:ccccccc;[97moxOOOo;MMM000k.[96m;cccccccccccc:    
-cccccc;[97m0MMKxdd:;MMMkddc.[96m;cccccccccccc;    
-ccccc;[97mXMO';cccc;MMM.[96m;cccccccccccccccc'    
-ccccc;[97mMMo;ccccc;MMW.[96m;ccccccccccccccc;     
-ccccc;[97m0MNc.ccc.xMMd[96m;ccccccccccccccc;      
-cccccc;[97mdNMWXXXWM0:[96m;cccccccccccccc:,       
-cccccccc;[97m.:odl:.[96m;cccccccccccccc:,.        
-ccccccccccccccccccccccccccccc:'.          
-:ccccccccccccccccccccccc:;,..             
- ':cccccccccccccccc::;,.          
-[0m
+        [34m`osssssssssssssssssssso`            
+       .osssssssssssssssssssssso.          
+      .+oooooooooooooooooooooooo+.         
+                                    
+                                            
+  `::::::::::::::::::::::.         .:`      
+ `+ssssssssssssssssss+:.`     `.:+ssso`     
+.ossssssssssssssso/.       `-+ossssssso.    
+ssssssssssssso/-`      `-/osssssssssssss    
+.ossssssso/-`      .-/ossssssssssssssso.    
+ `+sss+:.      `.:+ssssssssssssssssss+`     
+  `:.         .::::::::::::::::::::::`      
+                                          
+                                            
+      .+oooooooooooooooooooooooo+.          
+       -osssssssssssssssssssssso-           
+        `osssssssssssssssssssso`            
+
 ```"""
 @bot.event
 async def on_ready():
@@ -217,11 +219,34 @@ async def fato_gato(ctx):
     await ctx.send(f"Fato aleatório sobre gatos: {fact}")
 
 @bot.command()
-async def pyfetch(ctx):
+async def pyfetch(ctx, pergunta):
     async with ctx.channel.typing():
         await asyncio.sleep(5)
 
-    await ctx.send(fedora_logo)
+    await ctx.send(zorin_logo)
+
+@bot.command()
+async def ia(ctx, *, prompt: str):
+    async with ctx.channel.typing():
+        await asyncio.sleep(1)
+
+    response = client.models.generate_content(
+        model=modelo,
+        contents=f"""
+Responda em português brasileiro.
+Use no máximo 1800 caracteres.
+Não corte palavras ao meio.
+Não termine frases incompletas.
+Finalize a resposta com sentido completo. {prompt}
+        """,
+
+        config=types.GenerateContentConfig(
+            temperature=0.2,
+            max_output_tokens=512,
+        )
+    )
+
+    await ctx.send(f"{response.text or 'sem resposta'}")
 
 @bot.command()
 async def ajuda(ctx):
@@ -246,6 +271,7 @@ async def ajuda(ctx):
     !meme: manda um meme aleatorio
     !fato_gato: manda um fato aleatorio sobre gatos
     !pyfetch: mostra a distro de linux que o pybot esta sendo atualizado pelo criador
+    !ia **pergunta**: faz uma pergunta para a IA e ela responde
 """)
 
-bot.run("ola senhor penguim🐧🐍")
+bot.run("token guloso")
