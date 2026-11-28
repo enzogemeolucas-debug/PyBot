@@ -75,6 +75,7 @@ async def oi(ctx):
 
     await ctx.send(f'Oi, {ctx.author.mention}!')
 
+@bot.event()
 async def on_member_join(member):
     canal = bot.get_channel(1564739726643298497)
     await canal.send(f"Bem-Vindo {member.mention}!")
@@ -219,7 +220,7 @@ async def fato_gato(ctx):
     await ctx.send(f"Fato aleatório sobre gatos: {fact}")
 
 @bot.command()
-async def pyfetch(ctx, pergunta):
+async def pyfetch(ctx):
     async with ctx.channel.typing():
         await asyncio.sleep(5)
 
