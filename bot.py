@@ -4,7 +4,7 @@ from discord.ext import commands
 from google import genai
 from google.genai import types
 
-client = genai.Client(api_key='SUA API AQUI')
+client = genai.Client(api_key='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')
 modelo = "gemini-3.5-flash-lite"
 
 intents = discord.Intents.all()
@@ -75,7 +75,7 @@ async def oi(ctx):
 
     await ctx.send(f'Oi, {ctx.author.mention}!')
 
-@bot.event()
+@bot.event
 async def on_member_join(member):
     canal = bot.get_channel(1564739726643298497)
     await canal.send(f"Bem-Vindo {member.mention}!")
@@ -186,21 +186,6 @@ async def fibonacci(ctx, n: int = 0):
     await ctx.send(f'```{" - ".join(numeros)}```')
 
 @bot.command()
-async def resolver(ctx, *, equacao: str):
-    equacao = equacao.replace("x", "*").replace("^", "**")
-
-    async with ctx.channel.typing():
-        await asyncio.sleep(1)
-
-    try:
-        resultado = f'{eval(equacao)}'
-
-        await ctx.send(f"Resposta: {resultado}")
-
-    except Exception as erro:
-        await ctx.send(f"Erro! {erro}")
-
-@bot.command()
 async def meme(ctx):
     memes = os.listdir("imagens")
 
@@ -268,11 +253,10 @@ async def ajuda(ctx):
     !averiguar_resenha: \U00000022averiguando possível resenha...\U00000022
     !python_ascii: manda uma arte em ascii com a logo do python
     !fibonacci **n**: faz a sequencia de fibonacci (n é o numero, exemplo: \U00000022!fibonacci 8\U00000022)
-    !resolver **operação matematica**: faz uma operação matematica (+, -, *, /) exemplo: !resolver 3 + 2 -> **5**
     !meme: manda um meme aleatorio
     !fato_gato: manda um fato aleatorio sobre gatos
     !pyfetch: mostra a distro de linux que o pybot esta sendo atualizado pelo criador
     !ia **pergunta**: faz uma pergunta para a IA e ela responde
 """)
 
-bot.run("token guloso")
+bot.run("lALALALALALALA")
